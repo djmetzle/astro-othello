@@ -7,7 +7,8 @@ import vue from '@astrojs/vue';
 export default defineConfig({
   site: 'https://othello.djmetzle.io',
   integrations: [vue()],
-  // Keep license comments (/*! ... */ and @license) in the minified output. Vite 7 (with Astro 6) drops them by
-  // default, which removed Vue's MIT headers from the built JS; Vite 6 kept them.
-  vite: { esbuild: { legalComments: 'inline' } }
+  // Keep license comments (/*! ... */ and @license) in the minified output: Vite 8 (with Astro 7) minifies JS
+  // with Rolldown and keeps legal comments only when it doesn't minify, which removed Vue's MIT headers.
+  // (Vite 7's setting was esbuild's legalComments; Vite 8 no longer minifies JS with esbuild.)
+  vite: { build: { rolldownOptions: { output: { comments: { legal: true } } } } }
 });
