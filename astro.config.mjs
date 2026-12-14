@@ -5,7 +5,7 @@ import vue from '@astrojs/vue';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://othello.djmetzle.io',
+  site: 'https://othello.djmetzle.com',
   integrations: [vue()],
   // Keep license comments (/*! ... */ and @license) in the minified output: Vite 8 (with Astro 7) minifies JS
   // with Rolldown and keeps legal comments only when it doesn't minify, which removed Vue's MIT headers.
