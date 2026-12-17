@@ -1,0 +1,59 @@
+name: Check
+
+# Builds and lints every pull request and every push to main. It never deploys: no AWS, no
+# secrets, read-only contents.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The version comes from package.json's packageManager.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Test
+        run: pnpm exec vitest run
+
+      - name: Build
+        run: pnpm run build
+
+      - name: astro check
+        run: pnpm run check
+
+      # Reports without failing the job: it finds type errors in the existing components.
+      - name: vue-tsc (report only)
+        continue-on-error: true
+        run: pnpm run typecheck
+
+      # The org's own files (the ESLint config and the analytics hook's page) pass, so they gate.
+      - name: ESLint (the org's files)
+        run: pnpm run lint:org
+
+      # Reports without failing the job: it finds problems in the app's existing code.
+      - name: ESLint, everything (report only)
+        continue-on-error: true
+        run: pnpm run lint
