@@ -31,15 +31,15 @@ import Othello from '../components/Othello.vue'
 		     parameters, and every other query parameter is dropped. -->
 		<script is:inline>
 		(function () {
-		  var keep = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
-		  var utmOnly = function (v) {
+		  const keep = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+		  const utmOnly = function (v) {
 		    if (typeof v !== "string" || v === "") return v;
 		    try {
-		      var u = new URL(v, location.href), q = new URLSearchParams();
+		      const u = new URL(v, location.href), q = new URLSearchParams();
 		      u.searchParams.forEach(function (value, name) { if (keep.indexOf(name) !== -1) q.append(name, value); });
 		      u.search = q.toString();
 		      return v.charAt(0) === "/" ? u.pathname + u.search + u.hash : u.toString();
-		    } catch (e) { return v.split("?")[0]; }
+		    } catch { return v.split("?")[0]; }
 		  };
 		  window.umamiBeforeSend = function (type, payload) {
 		    if (!payload) return payload;
