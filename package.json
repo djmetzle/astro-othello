@@ -10,7 +10,8 @@
     "test": "vitest",
     "check": "astro check",
     "typecheck": "vue-tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "lint:org": "eslint eslint.config.js src/pages/index.astro"
   },
   "dependencies": {
     "@astrojs/vue": "^7.1.6",
